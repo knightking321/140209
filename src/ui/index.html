@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A股短线策略研究实验室</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">策</div>
+        <div class="brand-text">
+          <strong>策略研究实验室</strong>
+          <span>选股 · 回测 · 风控 · 优化</span>
+        </div>
+      </div>
+      <button type="button" id="sidebarToggle" class="sidebar-toggle">收起侧栏</button>
+      <nav>
+        <button class="nav active" data-view="dashboard"><span>01</span>选股工作台</button>
+        <button class="nav" data-view="stock"><span>02</span>股票详情</button>
+        <button class="nav" data-view="backtest"><span>03</span>交易回测</button>
+        <button class="nav" data-view="compare"><span>04</span>全市场扫描</button>
+        <button class="nav" data-view="models"><span>05</span>策略参数</button>
+      </nav>
+      <div class="sidebar-note">
+        <b>当前原则</b>
+        <p>先用选股模型找到候选，再用交易模型验证买点、卖点和回撤。</p>
+      </div>
+    </aside>
+
+    <main>
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Strategy Research Lab</p>
+          <h1>A股短线策略研究实验室</h1>
+          <p>按“选股”和“交易”两层拆开研究，默认本金 10000 元，股票 / ETF 手续费均为万 1。</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="openReportsButton" class="ghost">打开报告文件夹</button>
+          <button type="button" id="quickDashboardButton" class="primary">刷新今日候选</button>
+        </div>
+      </section>
+
+      <section id="dashboard" class="view active">
+        <div class="tip-strip">
+          <article><span>第一步</span><strong>全市场过滤</strong><p>剔除 ST、低价、低流动性和小市值股票。</p></article>
+          <article><span>第二步</span><strong>多模型打分</strong><p>趋势、放量、平台突破、回撤控制共同参与。</p></article>
+          <article><span>第三步</span><strong>人工跟踪</strong><p>右侧详情用于每天跟进候选票变化。</p></article>
+        </div>
+        <section class="panel no-padding">
+          <div class="panel-head sticky-head">
+            <div>
+              <h2>今日选股池</h2>
+              <p>这里专门负责“选票”，点击表格行可在右侧查看详情，再送入交易回测。</p>
+            </div>
+            <button class="ghost" id="refreshDashboardButton">刷新选股池</button>
+          </div>
+          <div id="dashboardResultArea" class="dashboard-area workspace-output"><div class="loading">正在加载选股池...</div></div>
+        </section>
+      </section>
+
+      <section id="stock" class="view">
+        <div class="workbench stock-workbench">
+          <aside class="control-panel">
+            <div class="section-kicker">Stock Detail</div>
+            <h2>股票详情</h2>
+            <p>输入股票代码后，可以查看 K 线、均线、RSI、KDJ 和最近行情数据。</p>
+            <label>股票代码<input id="stockCodeInput" value="002415" placeholder="例如：002415 或 SH600519" /></label>
+            <div class="two-cols">
+              <label>K线数量<input id="stockCountInput" type="number" value="120" /></label>
+              <button type="button" id="loadStockDetailButton" class="primary full">查看股票</button>
+            </div>
+            <div class="strategy-block compact-block">
+              <div class="strategy-title-row">
+                <strong>快捷入口</strong>
+                <span>可直接把这只股票送入回测。</span>
+              </div>
+              <button type="button" id="stockSendBacktestButton" class="ghost full">送入交易回测</button>
+            </div>
+          </aside>
+          <section id="stockResultArea" class="result-area result-panel workspace-output">
+            <div class="empty-state">
+              <b>等待查询</b>
+              <p>输入代码后点击“查看股票”，就会显示对应 K 线和相关指标。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="backtest" class="view">
+        <div class="workbench">
+          <aside class="control-panel">
+            <div class="section-kicker">Trading Desk</div>
+            <h2>交易回测</h2>
+            <p>这里只研究买入、卖出、止损、止盈和仓位，不负责重新选股。</p>
+            <label>股票代码<input id="codesInput" value="002532,603619,000933" placeholder="例如：002532,603619" /></label>
+            <div class="two-cols">
+              <label>K线数量<input id="countInput" type="number" value="180" /></label>
+              <label>本金<input id="capitalInput" type="number" value="10000" /></label>
+            </div>
+            <div class="two-cols">
+              <label>手续费率<input id="feeInput" value="0.0001" /></label>
+              <label>滑点<input id="slippageInput" value="0" /></label>
+            </div>
+            <button type="button" id="runBacktestButton" class="primary full">开始回测</button>
+            <div class="strategy-block compact-block">
+              <div class="strategy-title-row">
+                <strong>本次使用策略</strong>
+                <span>默认全选，可按需取消。</span>
+              </div>
+              <div id="backtestStrategySelector" class="strategy-selector" data-scope="backtest"></div>
+            </div>
+          </aside>
+          <section id="backtestResultArea" class="result-area result-panel workspace-output">
+            <div class="empty-state">
+              <b>等待回测</b>
+              <p>从选股池送入候选，或手动输入代码后点击“开始回测”。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="compare" class="view">
+        <div class="workbench">
+          <aside class="control-panel">
+            <div class="section-kicker">Market Scan</div>
+            <h2>全市场扫描</h2>
+            <p>按成交额过滤后扫描沪深 A 股，用来扩大选股样本。</p>
+            <div class="two-cols">
+              <label>扫描股票数<input id="limitInput" type="number" value="50" /></label>
+              <label>K线数量<input id="compareCountInput" type="number" value="180" /></label>
+            </div>
+            <button type="button" id="runCompareButton" class="primary full">运行扫描</button>
+            <div class="strategy-block compact-block">
+              <div class="strategy-title-row">
+                <strong>参与扫描策略</strong>
+                <span>股票越多耗时越长，先从 50 只开始。</span>
+              </div>
+              <div id="compareStrategySelector" class="strategy-selector" data-scope="compare"></div>
+            </div>
+          </aside>
+          <section id="compareResultArea" class="compare-area result-panel workspace-output">
+            <div class="empty-state">
+              <b>等待扫描</b>
+              <p>运行后会展示候选池、模型命中率和可送入交易的股票。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="models" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>策略参数编辑器</h2>
+              <p>这里改动会自动保存在本机，后续选股和交易回测都会使用这些参数。</p>
+            </div>
+            <button class="ghost" id="resetAllModelsButton">全部恢复默认</button>
+          </div>
+          <div id="modelCards" class="model-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

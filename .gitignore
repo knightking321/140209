@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# generated backtest reports
+reports/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors / IDE
+.vscode/
+.idea/
+*.swp
